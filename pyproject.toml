@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-path-planning-simulator"
+version = "1.0.0"
+description = "Robot path-planning and SLAM simulator from scratch: occupancy-grid worlds, simulated 2D lidar, A*/Dijkstra/RRT planners with incremental replanning, occupancy-grid SLAM with noisy odometry and loop closure, ASCII/SVG maps and a seeded benchmark. NumPy + standard library, fully offline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy==1.26.4"]
+
+[project.scripts]
+robotsim = "robotsim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
